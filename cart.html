@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - LunaLuxe</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/cart.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <!-- Header (same as shop.html) -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <img src="images/logo 1.png" alt="MR TRENDY Logo">
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="customer-service.html">Customer Service</a></li>
+                    <li><a href="#" onclick="alert('FAQ section coming soon!')">FAQ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="cart-container">
+        <div class="cart-header">
+            <h1>Your Shopping Cart</h1>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> 
+                <span>></span> 
+                <a href="cart.html">Cart</a>
+            </div>
+        </div>
+
+        <div class="cart-content">
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be loaded here by cart.js -->
+                <div class="empty-cart-message">
+                    <i class="fas fa-shopping-cart"></i>
+                    <p>Your cart is empty</p>
+                    <a href="shop.html" class="btn-primary">Continue Shopping</a>
+                </div>
+            </div>
+
+            <div class="order-summary">
+                <h2>Order Summary</h2>
+                <div class="summary-details">
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="cartSubtotal">KSh 0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span id="cartShipping">KSh 0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax (16% VAT)</span>
+                        <span id="cartTax">KSh 0.00</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span id="cartTotal">KSh 0.00</span>
+                    </div>
+                </div>
+                <a href="checkout.html" class="btn-primary checkout-btn" id="checkoutBtn">Proceed to Checkout</a>
+                <a href="shop.html" class="btn-secondary">Continue Shopping</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer (same as shop.html) -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="#" onclick="alert('FAQ section coming soon!')">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Customer Care</h3>
+                    <ul>
+                        <li><a href="shipping.html">Shipping Information</a></li>
+                        <li><a href="returns.html">Returns & Exchanges</a></li>
+                        <li><a href="size-guide.html">Size Guide</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect With Us</h3>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/1B5vFLJBBx/?mibextid=qi2Omg" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/luna_luxe254?igsh=aG56MHBwZHMxY3I5" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://twitter.com/lunaluxe" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.tiktok.com/@luna_luxe254" target="_blank"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Luna Luxe. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/cart.js"></script>
+    <script>
+        // Extend cart functionality for the cart page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize cart if not already initialized
+            if (!window.cart) {
+                window.cart = new ShoppingCart();
+            }
+
+            // Custom render function for cart page
+            function renderFullCart() {
+                const cartItemsContainer = document.getElementById('cartItems');
+                const cartSubtotal = document.getElementById('cartSubtotal');
+                const cartShipping = document.getElementById('cartShipping');
+                const cartTax = document.getElementById('cartTax');
+                const cartTotal = document.getElementById('cartTotal');
+                const checkoutBtn = document.getElementById('checkoutBtn');
+
+                if (cart.cart.length === 0) {
+                    cartItemsContainer.innerHTML = `
+                        <div class="empty-cart-message">
+                            <i class="fas fa-shopping-cart"></i>
+                            <p>Your cart is empty</p>
+                            <a href="shop.html" class="btn-primary">Continue Shopping</a>
+                        </div>
+                    `;
+                    checkoutBtn.style.display = 'none';
+                    return;
+                }
+
+                checkoutBtn.style.display = 'block';
+                
+                // Calculate totals
+                const subtotal = cart.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                const shipping = subtotal > 5000 ? 0 : 300; // Free shipping over 5000
+                const tax = subtotal * 0.16; // 16% VAT
+                const total = subtotal + shipping + tax;
+
+                // Update summary
+                cartSubtotal.textContent = `KSh ${subtotal.toFixed(2)}`;
+                cartShipping.textContent = `KSh ${shipping.toFixed(2)}`;
+                cartTax.textContent = `KSh ${tax.toFixed(2)}`;
+                cartTotal.textContent = `KSh ${total.toFixed(2)}`;
+
+                // Render cart items
+                cartItemsContainer.innerHTML = cart.cart.map(item => `
+                    <div class="cart-item" data-id="${item.id}">
+                        <div class="item-image">
+                            <img src="${item.image}" alt="${item.name}">
+                        </div>
+                        <div class="item-details">
+                            <h3 class="item-title">${item.name}</h3>
+                            <div class="item-price">KSh ${item.price.toFixed(2)}</div>
+                            <div class="item-quantity">
+                                <button class="quantity-btn decrease">-</button>
+                                <input type="number" value="${item.quantity}" min="1" class="quantity-input">
+                                <button class="quantity-btn increase">+</button>
+                            </div>
+                        </div>
+                        <div class="item-total">KSh ${(item.price * item.quantity).toFixed(2)}</div>
+                        <button class="remove-item" onclick="cart.removeItem('${item.id}')">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `).join('');
+
+                // Add event listeners for quantity changes
+                document.querySelectorAll('.quantity-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const productId = e.target.closest('.cart-item').dataset.id;
+                        const increment = e.target.classList.contains('increase') ? 1 : -1;
+                        cart.updateQuantity(productId, increment);
+                        renderFullCart(); // Re-render after update
+                    });
+                });
+
+                // Add event listeners for direct quantity input
+                document.querySelectorAll('.quantity-input').forEach(input => {
+                    input.addEventListener('change', (e) => {
+                        const productId = e.target.closest('.cart-item').dataset.id;
+                        const newQuantity = parseInt(e.target.value) || 1;
+                        const item = cart.cart.find(item => item.id === productId);
+                        if (item) {
+                            item.quantity = Math.max(1, newQuantity);
+                            cart.saveCart();
+                            renderFullCart();
+                        }
+                    });
+                });
+            }
+
+            // Initial render
+            renderFullCart();
+
+            // Listen for cart updates
+            document.addEventListener('cartUpdated', renderFullCart);
+        });
+    </script>
+</body>
+</html>
